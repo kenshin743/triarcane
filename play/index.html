@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Triarcane — strategy card duels</title>
+<meta name="description" content="Quick strategy card duels for iPhone, iPad and Android. One card can flip the board.">
+<meta property="og:title" content="Triarcane — strategy card duels">
+<meta property="og:description" content="One card can flip the board. On the App Store and Google Play.">
+<meta property="og:image" content="https://kenshin743.github.io/triarcane/play/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0918">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500&display=swap">
+<style>
+:root{--nuit:#0b0918;--violet:#2a2150;--or:#e8c46a;--or-pale:#f3dc9a;--creme:#f4eedd;--doux:#bfb6d6;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--nuit)}
+body{margin:0;min-height:100vh;color:var(--creme);font:18px/1.5 "Alegreya Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(120% 80% at 50% 30%,var(--violet),var(--nuit) 70%) fixed;overflow-x:hidden;
+  padding:max(28px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+/* Le pentagramme du menu, qui tourne lentement derrière la page. */
+body::before{content:"";position:fixed;left:50%;top:42%;width:min(140vw,1100px);aspect-ratio:1;translate:-50% -50%;
+  background:url(img/pentagramme.png) center/contain no-repeat;opacity:.13;border-radius:50%;pointer-events:none;
+  animation:tourne 120s linear infinite}
+@keyframes tourne{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+main{position:relative;max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;min-height:calc(100vh - 60px)}
+.texte{display:flex;flex-direction:column;gap:22px;min-width:0}
+.logo{width:min(100%,520px);height:auto;filter:drop-shadow(0 6px 24px #0009)}
+h1{margin:0;font:700 clamp(1.5rem,3.4vw,2.2rem)/1.2 Cinzel,Georgia,serif;color:var(--or);letter-spacing:.02em;text-wrap:balance}
+.accroche{margin:0;font-size:1.15rem;max-width:40ch;color:var(--creme)}
+.points{margin:0;color:var(--doux);font-size:1rem;letter-spacing:.02em}
+.dispo{margin:6px 0 -8px;font:600 .82rem Cinzel,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--or-pale)}
+.badges{display:flex;gap:14px;flex-wrap:wrap}
+.badges a{display:block;line-height:0;border-radius:10px}
+.badges a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.badges img{height:56px;width:auto;display:block}
+.ecran{width:300px;max-width:100%;border-radius:34px;padding:10px;background:linear-gradient(160deg,#3a2f63,#14102a);
+  box-shadow:0 0 0 1px #e8c46a55,0 30px 80px #000c,0 0 60px #6b4fd033}
+.ecran img{display:block;width:100%;height:auto;border-radius:26px}
+footer{grid-column:1/-1;text-align:center;color:var(--doux);font-size:.85rem;display:flex;gap:18px;justify-content:center}
+footer a{color:inherit}
+@media (max-width:760px){
+  main{grid-template-columns:1fr;gap:32px;text-align:center;min-height:0}
+  .texte{align-items:center}
+  .badges{justify-content:center}
+  .ecran{width:240px;margin:0 auto}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="texte">
+    <img class="logo" src="img/logo.png" alt="Triarcane" width="900" height="200">
+    <h1 data-t="titre">Quick strategy card duels</h1>
+    <p class="accroche" data-t="accroche">Place your cards, beat their numbers, and flip the board with Same, Plus and Combo.</p>
+    <p class="points" data-t="points">Ranked online duels · 4 elements · iPhone, iPad &amp; Android</p>
+    <p class="dispo" data-t="dispo">Available on</p>
+    <div class="badges">
+      <a id="ios" data-store="ios" href="https://apps.apple.com/app/id6826867568"><img id="b-ios" src="img/apple-en.svg" alt="Download on the App Store"></a>
+      <a id="and" data-store="android" href="https://play.google.com/store/apps/details?id=com.fathirouassi.triarcane"><img id="b-and" src="img/google-en.png" alt="Get it on Google Play"></a>
+    </div>
+  </div>
+  <div class="ecran"><img src="img/partie.jpg" alt="" width="600" height="1202"></div>
+  <footer><a href="../" data-t="aide">Support</a><a href="../confidentialite.html" data-t="vie">Privacy</a></footer>
+</main>
+<script>
+// Même modèle que la page Constructio : sur téléphone, droit au bon store ; sinon la page s'affiche.
+// ?s=instagram|tiktok|youtube… indique d'où vient le visiteur (suivi anonyme, seulement le jour).
+var IOS = 'https://apps.apple.com/app/id6826867568';
+var AND = 'https://play.google.com/store/apps/details?id=com.fathirouassi.triarcane';
+var T = {
+  en: {titre:'Quick strategy card duels', accroche:'Place your cards, beat their numbers, and flip the board with Same, Plus and Combo.',
+       points:'Ranked online duels · 4 elements · iPhone, iPad & Android', dispo:'Available on', aide:'Support', vie:'Privacy',
+       ios:'Download on the App Store', and:'Get it on Google Play'},
+  fr: {titre:'Duels de cartes tactiques', accroche:'Posez vos cartes, battez leurs chiffres et retournez le plateau avec Même, Plus et Combo.',
+       points:'Duels en ligne classés · 4 éléments · iPhone, iPad et Android', dispo:'Disponible sur', aide:'Assistance', vie:'Confidentialité',
+       ios:"Télécharger dans l'App Store", and:'Disponible sur Google Play'}
+};
+var ua = navigator.userAgent || '';
+var estIos = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+var estAndroid = /Android/.test(ua);
+var lang = /^fr/i.test(navigator.language || '') ? 'fr' : 'en';
+var source = (new URLSearchParams(location.search).get('s') || 'direct').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32) || 'direct';
+function suivi(evenement, store) {
+  try {
+    fetch('https://risqjjuaknojdtnrvqpe.supabase.co/rest/v1/rpc/atelier_event', {
+      method: 'POST', keepalive: true,
+      headers: {'Content-Type': 'application/json', apikey: 'sb_publishable_Ajib203dcWs5aYCbBqNSsw_C4xJt2Vy', Authorization: 'Bearer sb_publishable_Ajib203dcWs5aYCbBqNSsw_C4xJt2Vy'},
+      body: JSON.stringify({p_app: 'triarcane', p_event: evenement, p_origin: source, p_version: null,
+        p_platform: store || (estIos ? 'ios' : estAndroid ? 'android' : null), p_tablet: null, p_lang: lang, p_pro: null})
+    }).catch(function(){});
+  } catch (e) {}
+}
+if (estIos || estAndroid) {
+  suivi('site_redirige');
+  setTimeout(function(){ location.replace(estIos ? IOS : AND); }, 250);
+} else {
+  suivi('site_visite');
+}
+document.addEventListener('click', function(e) {
+  var l = e.target.closest && e.target.closest('a[data-store]');
+  if (l) suivi('site_clic', l.dataset.store);
+});
+document.documentElement.lang = lang;
+document.querySelectorAll('[data-t]').forEach(function(e){ e.textContent = T[lang][e.dataset.t]; });
+var bi = document.getElementById('b-ios'), ba = document.getElementById('b-and');
+bi.src = 'img/apple-' + lang + '.svg'; bi.alt = T[lang].ios;
+ba.src = 'img/google-' + lang + '.png'; ba.alt = T[lang].and;
+if (estAndroid) document.getElementById('ios').hidden = true;
+if (estIos) document.getElementById('and').hidden = true;
+</script>
+<noscript><p style="text-align:center"><a style="color:#e8c46a" href="https://apps.apple.com/app/id6826867568">App Store</a> · <a style="color:#e8c46a" href="https://play.google.com/store/apps/details?id=com.fathirouassi.triarcane">Google Play</a></p></noscript>
+</body>
+</html>
