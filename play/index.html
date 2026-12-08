@@ -66,7 +66,7 @@ footer a{color:inherit}
       <a id="and" data-store="android" href="https://play.google.com/store/apps/details?id=com.fathirouassi.triarcane"><img id="b-and" src="img/google-en.png" alt="Get it on Google Play"></a>
     </div>
   </div>
-  <div class="ecran"><img src="img/partie.jpg" alt="" width="600" height="1202"></div>
+  <div class="ecran"><img id="accueil" src="img/accueil-en.jpg" alt="" width="600" height="1304"></div>
   <footer><a href="../" data-t="aide">Support</a><a href="../confidentialite.html" data-t="vie">Privacy</a></footer>
 </main>
 <script>
@@ -112,6 +112,7 @@ document.querySelectorAll('[data-t]').forEach(function(e){ e.textContent = T[lan
 var bi = document.getElementById('b-ios'), ba = document.getElementById('b-and');
 bi.src = 'img/apple-' + lang + '.svg'; bi.alt = T[lang].ios;
 ba.src = 'img/google-' + lang + '.png'; ba.alt = T[lang].and;
+document.getElementById('accueil').src = 'img/accueil-' + lang + '.jpg';
 if (estAndroid) document.getElementById('ios').hidden = true;
 if (estIos) document.getElementById('and').hidden = true;
 </script>
